@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="stylee.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="home.html">
+            <img src="https://www.glbitm.org/Uploads/image/846imguf_LogoGLBajaj.jpg" alt="College logo" onerror="this.src='colleg.png'">
+            <span>GI Bajaj Institute of<br>Technology and Management</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="home.html">Home</a>
+            <a href="login.html" aria-current="page">Login</a>
+            <a href="registration.html">Registration</a>
+            <a href="catalogue.html">Catalogue</a>
+            <a href="cart.html">Cart<span id="cartCount"></span></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Login</h2>
+        <form>
+            <div class="form-group">
+                <input type="email" required>
+                <label>Email</label>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="form-group">
+                <input type="password" required>
+                <label>Password</label>
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <p>
+                <input type="checkbox"> Remember Me
+                <a href="forgett.html">Forgot Password</a>
+            </p>
+            <input type="submit" value="Login" id="btn">
+            <p>
+                Do not have an account? <a href="registration.html">Register</a> or <a href="signup.html">Sign Up</a>
+            </p>
+        </form>
+    </div>
+    <script src="cart.js"></script>
+    <script src="form.js"></script>
+</body>
+</html>

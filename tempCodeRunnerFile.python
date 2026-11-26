@@ -1,0 +1,5 @@
+tup = (1, 2, 3)
+list1=list(tup)
+list1.append(4)
+tup=tuple(list1)
+print(tup)

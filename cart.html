@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="home.html">
+            <img src="https://www.glbitm.org/Uploads/image/846imguf_LogoGLBajaj.jpg" alt="College logo" onerror="this.src='colleg.png'">
+            <span>GI Bajaj Institute of<br>Technology and Management</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="registration.html">Registration</a>
+            <a href="catalogue.html">Catalogue</a>
+            <a href="cart.html" aria-current="page">Cart<span id="cartCount"></span></a>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h1>Your cart</h1>
+        <div id="cartRoot"></div>
+    </main>
+
+    <script src="cart.js"></script>
+    <script>
+        var root = document.getElementById("cartRoot");
+
+        function money(n) { return "$" + n.toFixed(2); }
+
+        function el(tag, className, text) {
+            var e = document.createElement(tag);
+            if (className) e.className = className;
+            if (text !== undefined) e.textContent = text;
+            return e;
+        }
+
+        function changeQty(id, delta) {
+            var items = loadCart();
+            var item = items.find(function (i) { return i.id === id; });
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty < 1) items = items.filter(function (i) { return i.id !== id; });
+            saveCart(items);
+            render();
+        }
+
+        function removeItem(id) {
+            saveCart(loadCart().filter(function (i) { return i.id !== id; }));
+            render();
+        }
+
+        function render() {
+            var items = loadCart();
+            root.innerHTML = "";
+            updateCartCount();
+
+            if (!items.length) {
+                var empty = el("div", "empty");
+                empty.appendChild(el("p", "", "Your cart is empty."));
+                var link = el("a", "btn primary", "Browse the catalogue");
+                link.href = "catalogue.html";
+                empty.appendChild(link);
+                root.appendChild(empty);
+                return;
+            }
+
+            var layout = el("div", "cart-layout");
+            var list = el("div", "cart-items");
+            var total = 0, count = 0;
+
+            items.forEach(function (item) {
+                var line = item.price * item.qty;
+                total += line;
+                count += item.qty;
+
+                var row = el("div", "cart-item");
+
+                var img = el("img");
+                img.src = item.img;
+                img.alt = "";
+                row.appendChild(img);
+
+                var info = el("div");
+                info.appendChild(el("div", "item-name", item.name));
+                info.appendChild(el("div", "item-publisher", item.publisher));
+                info.appendChild(el("div", "item-price", money(item.price) + " each"));
+                row.appendChild(info);
+
+                var qty = el("div", "qty");
+                var minus = el("button", "", "\u2212");
+                minus.setAttribute("aria-label", "Decrease quantity");
+                minus.onclick = function () { changeQty(item.id, -1); };
+                var plus = el("button", "", "+");
+                plus.setAttribute("aria-label", "Increase quantity");
+                plus.onclick = function () { changeQty(item.id, 1); };
+                qty.appendChild(minus);
+                qty.appendChild(el("span", "", String(item.qty)));
+                qty.appendChild(plus);
+                row.appendChild(qty);
+
+                var side = el("div", "item-side");
+                side.appendChild(el("div", "item-total", money(line)));
+                var rm = el("button", "remove-btn", "Remove");
+                rm.onclick = function () { removeItem(item.id); };
+                side.appendChild(rm);
+                row.appendChild(side);
+
+                list.appendChild(row);
+            });
+
+            var summary = el("aside", "summary");
+            summary.appendChild(el("h2", "", "Order summary"));
+
+            var r1 = el("div", "summary-row");
+            r1.appendChild(el("span", "", "Books"));
+            r1.appendChild(el("span", "", String(count)));
+            summary.appendChild(r1);
+
+            var r2 = el("div", "summary-row total");
+            r2.appendChild(el("span", "", "Total"));
+            r2.appendChild(el("span", "", money(total)));
+            summary.appendChild(r2);
+
+            var msg = el("p", "message");
+            var checkout = el("button", "btn primary", "Checkout");
+            checkout.onclick = function () { msg.textContent = "Checkout is not connected yet."; };
+            summary.appendChild(checkout);
+
+            var more = el("a", "btn secondary", "Add more books");
+            more.href = "catalogue.html";
+            summary.appendChild(more);
+
+            var clear = el("button", "btn secondary", "Clear cart");
+            clear.onclick = function () { saveCart([]); render(); };
+            summary.appendChild(clear);
+            summary.appendChild(msg);
+
+            layout.appendChild(list);
+            layout.appendChild(summary);
+            root.appendChild(layout);
+        }
+
+        render();
+    </script>
+</body>
+</html>

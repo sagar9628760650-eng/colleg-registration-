@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | GIBTM</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="stylee.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="home.html">
+            <img src="https://www.glbitm.org/Uploads/image/846imguf_LogoGLBajaj.jpg" alt="College logo" onerror="this.src='colleg.png'">
+            <span>GI Bajaj Institute of<br>Technology and Management</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="registration.html">Registration</a>
+            <a href="catalogue.html">Catalogue</a>
+            <a href="cart.html">Cart<span id="cartCount"></span></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Forgot Password</h2>
+        <form action="login.html" method="get">
+            <div class="form-group">
+                <input type="email" required>
+                <label>Registered Email</label>
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <input type="submit" value="Reset Password" id="btn">
+            <p>
+                Remembered your password? <a href="login.html">Back to Login</a>
+            </p>
+        </form>
+    </div>
+    <script src="cart.js"></script>
+</body>
+</html>

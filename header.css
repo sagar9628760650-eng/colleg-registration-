@@ -1,0 +1,113 @@
+/* Unified Header Styles for GIBTM College Portal */
+:root {
+  --header-bg: #e9eef5;
+  --header-border: #1d1b4f;
+  --header-text: #1d1b4f;
+  --header-hover: rgba(29, 27, 79, 0.12);
+  --header-active-bg: #1d1b4f;
+  --header-active-text: #ffffff;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 5vw;
+  background: var(--header-bg);
+  border-bottom: 2px solid var(--header-border);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--header-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+.site-header .brand:hover {
+  opacity: 0.85;
+}
+
+.site-header .brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.site-header .nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.site-header .nav a {
+  padding: 7px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--header-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header .nav a:hover {
+  background: var(--header-hover);
+}
+
+.site-header .nav a[aria-current="page"],
+.site-header .nav a.active {
+  background: var(--header-active-bg);
+  color: var(--header-active-text);
+}
+
+.site-header #cartCount:not(:empty) {
+  background: #f4b400;
+  color: #1d1b4f;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 2px;
+}
+
+/* Base body spacing so content is never hidden behind fixed header */
+body.has-header,
+body {
+  padding-top: 76px;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    padding: 8px 3vw;
+  }
+  body.has-header,
+  body {
+    padding-top: 120px;
+  }
+  .site-header .brand span {
+    font-size: 0.85rem;
+  }
+  .site-header .nav a {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+}

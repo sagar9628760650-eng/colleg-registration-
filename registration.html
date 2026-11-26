@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="style2.css">
+
+<!-- Header styles are inside this file, so style2.css stays untouched -->
+<style>
+    .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 10px 5vw;
+        background: #e9eef5;
+        border-bottom: 2px solid #1d1b4f;
+        font-family: system-ui, "Segoe UI", sans-serif;
+        line-height: 1.25;
+        text-align: left;
+    }
+    .site-header .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #1d1b4f;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    .site-header .brand img { width: 44px; height: 44px; object-fit: contain; }
+    .site-header .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .site-header .nav a {
+        padding: 7px 13px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: #1d1b4f;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+    .site-header .nav a:hover { background: rgba(29, 27, 79, 0.12); }
+    .site-header .nav a[aria-current="page"] { background: #1d1b4f; color: #fff; }
+
+    /* space so the form does not go under the header */
+    body { padding-top: 76px; }
+    @media (max-width: 700px) { body { padding-top: 120px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="home.html">
+    <img src="https://www.glbitm.org/Uploads/image/846imguf_LogoGLBajaj.jpg" alt="College logo" onerror="this.src='colleg.png'">
+    <span>GI Bajaj Institute of<br>Technology and Management</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="home.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html" aria-current="page">Registration</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="cart.html">Cart<span id="cartCount"></span></a>
+  </nav>
+</header>
+
+ <div class="container">
+  <h2>Registration Form</h2>
+
+<form action="#" method="post">
+
+  <label for="name">Name:</label><br>
+  <input type="text" id="name" name="name" required><br><br>
+
+  <label for="password">Password:</label><br>
+  <input type="password" id="password" name="password" required><br><br>
+
+  <label for="email">Email:</label><br>
+  <input type="email" id="email" name="email" required><br><br>
+
+  <label for="phone">Phone:</label><br>
+  <input type="tel" id="phone" name="phone"><br><br>
+
+  <label>Sex:</label><br>
+  <input type="radio" id="male" name="sex" value="Male">
+  <label for="male">Male</label>
+  <input type="radio" id="female" name="sex" value="Female">
+  <label for="female">Female</label>
+  <input type="radio" id="other" name="sex" value="Other">
+  <label for="other">Other</label>
+  <br><br>
+
+  <label for="dob">Date of Birth:</label><br>
+  <input type="date" id="dob" name="dob"><br><br>
+
+  <label>Languages Known:</label><br>
+  <input type="checkbox" id="english" name="languages" value="English">
+  <label for="english">English</label>
+  <input type="checkbox" id="hindi" name="languages" value="Hindi">
+  <label for="hindi">Hindi</label>
+
+  <br><br>
+
+  <label for="address">Address:</label><br>
+  <textarea id="address" name="address" rows="4" cols="40"></textarea><br><br>
+<p>
+  <input type="submit" value="Register" id="btn">
+  <input type="reset" value="Reset" id="btn">
+</p>
+</form>
+</div>
+
+<hr>
+
+<p>
+  <a href="login.html">Already have an account? Login</a>
+</p>
+
+<script src="cart.js"></script>
+<script src="form.js"></script>
+<script>
+  // Auto-populate name if redirected from home.html slip
+  const params = new URLSearchParams(window.location.search);
+  const applicantName = params.get('name');
+  if (applicantName) {
+    const nameInput = document.getElementById('name');
+    if (nameInput) nameInput.value = applicantName;
+  }
+</script>
+
+</body>
+</html>

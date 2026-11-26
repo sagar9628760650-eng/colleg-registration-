@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: sans-serif;
+    background-image: url("https://t3.ftcdn.net/jpg/11/22/66/30/240_F_1122663063_nCuHQxQWGJMrN3JjXxczjqZgUCySwbTq.webp");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Form box */
+.container {
+    width: 480px;
+    max-width: 92vw;
+    margin: 30px 0 10px;
+    padding: 28px 34px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2em;
+    padding-bottom: 18px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+/* Radio and checkbox labels sit on one line */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    font-weight: 400;
+    margin-right: 14px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #f4b400;
+    margin-right: 4px;
+}
+
+/* Text fields */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    outline: none;
+}
+
+input[type="date"] { color-scheme: dark; }
+textarea { resize: vertical; }
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+    border-color: #f4b400;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Buttons (works even though both buttons share id="btn") */
+input[type="submit"],
+input[type="reset"] {
+    min-width: 130px;
+    height: 46px;
+    padding: 0 26px;
+    margin: 0 6px;
+    border-radius: 25px;
+    border: 2px solid #fff;
+    font-size: 1em;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+input[type="submit"] {
+    background: #fff;
+    color: #1d1b4f;
+}
+
+input[type="reset"] {
+    background: transparent;
+    color: #fff;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background: #f4b400;
+    border-color: #f4b400;
+    color: #1d1b4f;
+}
+
+.container p {
+    text-align: center;
+    padding-top: 6px;
+}
+
+/* Line and login link under the box */
+hr {
+    width: 480px;
+    max-width: 92vw;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+body > p {
+    padding: 14px 0 30px;
+    text-align: center;
+}
+
+a { color: #fff; font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+    .container { padding: 22px 20px; }
+}

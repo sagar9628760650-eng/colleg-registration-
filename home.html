@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIBTM | College Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header class="site-header top">
+    <a class="brand" href="home.html">
+      <img src="https://www.glbitm.org/Uploads/image/846imguf_LogoGLBajaj.jpg" alt="College logo" onerror="this.src='colleg.png'">
+      <span>GI Bajaj Institute of<br>Technology and Management</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="home.html" aria-current="page">Home</a>
+      <a href="login.html">Login</a>
+      <a href="registration.html">Registration</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="cart.html">Cart<span id="cartCount"></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1>Your seat is one form away.</h1>
+        <p>Register online, upload your documents and pay your fee from one place. Fill in the slip to see how yours will look.</p>
+        <p class="alt">Already registered? <a href="login.html">Log in</a></p>
+      </div>
+
+      <form class="slip" action="registration.html" method="get">
+        <div class="slip-main">
+          <h2>Registration slip</h2>
+
+          <label for="name">Applicant name</label>
+          <input id="name" name="name" type="text" placeholder="Type your full name" autocomplete="name">
+
+          <label for="course">Programme</label>
+          <select id="course" name="course">
+            <option>B.Tech</option>
+            <option>MBA</option>
+            <option>MCA</option>
+          </select>
+
+          <button type="submit">Start registration</button>
+        </div>
+
+        <div class="slip-stub" aria-hidden="true">
+          <span class="stub-label">Slip no.</span>
+          <strong id="slipNo">GIB-0000</strong>
+          <span class="stub-label">Applicant</span>
+          <strong id="stubName">Your name</strong>
+          <span class="stub-label">Programme</span>
+          <strong id="stubCourse">B.Tech</strong>
+        </div>
+      </form>
+    </section>
+
+    <section class="steps">
+      <h2>How registration works</h2>
+      <ol>
+        <li><b>Create your account</b> with your email and phone number.</li>
+        <li><b>Fill in the form</b> with your personal and academic details.</li>
+        <li><b>Upload documents</b> such as marksheets and a photo.</li>
+        <li><b>Pay the fee</b> online and download your slip.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>GI Bajaj Institute of Technology and Management, Greater Noida</p>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    const name = document.getElementById('name');
+    const course = document.getElementById('course');
+    const stubName = document.getElementById('stubName');
+    const stubCourse = document.getElementById('stubCourse');
+
+    document.getElementById('slipNo').textContent =
+      'GIB-' + Math.floor(1000 + Math.random() * 9000);
+
+    name.addEventListener('input', () => {
+      stubName.textContent = name.value.trim() || 'Your name';
+    });
+    course.addEventListener('change', () => {
+      stubCourse.textContent = course.value;
+    });
+  </script>
+</body>
+</html>

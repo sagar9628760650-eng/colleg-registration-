@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://t3.ftcdn.net/jpg/11/22/66/30/240_F_1122663063_nCuHQxQWGJMrN3JjXxczjqZgUCySwbTq.webp");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 400px;
+    max-width: 92vw;
+    height: 500px;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+/* keeps the form centred inside the box now that the button is inside it */
+.container form {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+h2 {
+    color: #fff;
+    padding: 20px;
+    font-size: 2em;
+}
+
+.form-group {
+    position: relative;
+    width: 330px;
+    max-width: 90%;
+    margin: 30px 0;
+    border-bottom: 2px solid #fff;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1em;
+    padding: 0 10px;
+}
+
+.form-group label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    color: #fff;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: .5s;
+    font-size: 1.2em;
+}
+
+input:focus ~ label,
+input:valid ~ label {
+    top: -5px;
+    color: #fff;
+}
+
+.form-group i {
+    position: relative;
+    top: 20px;
+    right: 10px;
+    transition: .5s;
+    color: #fff;
+    font-size: 1.2em;
+    padding: 0 30px 0 10px;
+}
+
+p {
+    text-align: center;
+    color: #fff;
+    padding: 10px;
+}
+
+p > a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+p > a:hover {
+    text-decoration: underline;
+    font-style: italic;
+}
+
+#btn {
+    width: 80%;
+    height: 50px;
+    border: none;
+    border-radius: 25px;
+    background: #fff;
+    color: #1d1b4f;
+    text-transform: uppercase;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btn:hover {
+    background: #f4b400;
+    color: #1d1b4f;
+}
+
+/* ---------- Header (top of page) ---------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 10px 5vw;
+    background: #e9eef5;
+    border-bottom: 2px solid #1d1b4f;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #1d1b4f;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.site-header .brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.site-header .nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.site-header .nav a {
+    padding: 7px 13px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #1d1b4f;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.site-header .nav a:hover {
+    background: rgba(29, 27, 79, 0.12);
+}
+
+.site-header .nav a[aria-current="page"] {
+    background: #1d1b4f;
+    color: #fff;
+}
+
+/* space so the login box does not go under the header */
+body {
+    padding-top: 76px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-top: 120px;
+    }
+}
